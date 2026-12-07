@@ -35,7 +35,7 @@ const fiesta = {
     lugaresReservados: "",             // Ej: "2"
 
     // --- Fotos (guárdalas en la carpeta imagenes) ---
-    fotos: ["", "", ""],               // Ej: ["imagenes/foto1.jpg", "imagenes/foto2.jpg", "imagenes/foto3.jpg"]
+    fotos: ["imagenes/foto1.jpg", "", ""],            // Ej: ["imagenes/foto1.jpg", "imagenes/foto2.jpg", "imagenes/foto3.jpg"]
     fotoFinal: "",                     // Foto junto al formulario. Ej: "imagenes/final.jpg"
 
     // --- Confirmación ---
