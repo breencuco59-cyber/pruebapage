@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probar colores</title>
+<style>
+  body { margin:0; font-family: system-ui, sans-serif; display:flex; height:100vh; background:#f4f4f6; }
+  aside { width:300px; padding:16px; overflow:auto; background:#fff; box-shadow:2px 0 8px #0001; }
+  h1 { font-size:1.2rem; margin:0 0 4px; }
+  p.ayuda { font-size:.85rem; color:#666; margin:0 0 14px; }
+  label { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:.95rem; }
+  input[type=color] { width:44px; height:34px; border:none; padding:0; background:none; cursor:pointer; }
+  label span { flex:1; }
+  code { font-size:.8rem; color:#888; }
+  textarea { width:100%; height:230px; font-size:.75rem; margin-top:8px; }
+  button { width:100%; padding:10px; margin-top:8px; border:0; border-radius:8px; background:#3d2f5e; color:#fff; font-size:1rem; cursor:pointer; }
+  .vista { flex:1; display:flex; justify-content:center; align-items:center; }
+  iframe { width:390px; height:92vh; border:10px solid #222; border-radius:28px; background:#fff; }
+  @media (max-width:760px){ body{flex-direction:column; height:auto} aside{width:auto} iframe{width:95vw; height:80vh} }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Colores</h1>
+  <p class="ayuda">Elige un color y se aplica a la vista previa. Para guardarlo, copia el resultado y pégalo en colores.css.</p>
+  <div id="lista"></div>
+  <button id="copiar">Copiar</button>
+  <button id="reset" style="background:#999">Restablecer</button>
+  <textarea id="salida" readonly></textarea>
+</aside>
+<div class="vista"><iframe id="pagina" src="index.html" title="Vista previa"></iframe></div>
+
+<script>
+const colores = [
+  ["--crema","Fondo principal","#fff6fa"],
+  ["--durazno","Fondo de secciones alternas","#eadcff"],
+  ["--intro","Pantalla de entrada (degradado)","#ffd6e8"],
+  ["--tarjeta","Fondo de las tarjetas","#ffffff"],
+  ["--rosa","Botones","#ffb8d4"],
+  ["--rosa-osc","Detalles y títulos destacados","#b8467f"],
+  ["--tinta","Texto","#3d2f5e"],
+  ["--suave","Texto secundario","#7a6a9c"],
+  ["--menta","Acento 1","#c3f0e0"],
+  ["--amarillo","Acento 2","#fff1b0"],
+  ["--azul","Acento 3","#d6c4f7"]
+];
+const lista = document.getElementById("lista"), frame = document.getElementById("pagina"), salida = document.getElementById("salida");
+const actual = {};
+
+// Lee los colores reales de colores.css
+fetch("colores.css").then(r => r.text()).then(t => {
+  colores.forEach(c => { const m = t.match(new RegExp(c[0] + ":\\s*(#[0-9a-fA-F]{6})")); if (m) c[2] = m[1]; });
+}).catch(() => {}).finally(armar);
+
+function armar() {
+  lista.innerHTML = "";
+  colores.forEach(([nombre, texto, valor]) => {
+    actual[nombre] = valor;
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="color" value="${valor}"><span>${texto}<br><code>${valor}</code></span>`;
+    const inp = l.querySelector("input"), cod = l.querySelector("code");
+    inp.addEventListener("input", () => { actual[nombre] = inp.value; cod.textContent = inp.value; enviar(nombre); escribir(); });
+    lista.appendChild(l);
+  });
+  escribir();
+}
+function enviar(nombre) { frame.contentWindow.postMessage({ tipo:"color", nombre, valor: actual[nombre] }, "*"); }
+frame.addEventListener("load", () => Object.keys(actual).forEach(enviar));
+function escribir() {
+  salida.value = "/* =====================================================\n   COLORES DE LA INVITACIÓN — cambia solo los códigos #\n   Para probarlos en vivo abre colores.html\n   ===================================================== */\n:root {\n" +
+    colores.map(([n, t]) => `    ${n}: ${actual[n]};  /* ${t} */`).join("\n") + "\n}\n";
+}
+document.getElementById("copiar").onclick = () => { salida.select(); navigator.clipboard ? navigator.clipboard.writeText(salida.value) : document.execCommand("copy"); document.getElementById("copiar").textContent = "Copiado"; };
+document.getElementById("reset").onclick = () => location.reload();
+</script>
+</body>
+</html>

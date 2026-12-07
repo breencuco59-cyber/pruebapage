@@ -77,7 +77,50 @@ fiesta.fotos.forEach((src, i) => {
     ponerFoto(caja, src, "Foto " + (i + 1));
     $("d-fotos").appendChild(caja);
 });
-ponerFoto($("d-foto-final"), fiesta.fotoFinal, "Foto");
+
+// ----- Carrusel en espiral -----
+// La foto activa queda al frente; las demás giran hacia atrás, más chicas y difuminadas.
+const cajasFotos = Array.from($("d-fotos").children);
+let fotoActiva = 0;
+
+function acomodarFotos() {
+    const total = cajasFotos.length;
+    cajasFotos.forEach((caja, i) => {
+        let d = i - fotoActiva;
+        if (d > total / 2) d -= total;
+        if (d < -total / 2) d += total;
+        const lejos = Math.abs(d);
+        caja.style.transform = `translateX(${d * 55}%) translateZ(${-lejos * 160}px) rotateY(${-d * 35}deg)`;
+        caja.style.filter = lejos ? `blur(${lejos * 2}px)` : "none";
+        caja.style.opacity = lejos > 2 ? 0 : 1 - lejos * 0.25;
+        caja.style.zIndex = 10 - lejos;
+    });
+}
+
+function moverFotos(paso) {
+    fotoActiva = (fotoActiva + paso + cajasFotos.length) % cajasFotos.length;
+    acomodarFotos();
+}
+
+if (cajasFotos.length) {
+    acomodarFotos();
+    let giro = setInterval(() => moverFotos(1), 3500);
+    const reiniciar = () => { clearInterval(giro); giro = setInterval(() => moverFotos(1), 3500); };
+
+    cajasFotos.forEach((caja, i) => caja.addEventListener("click", () => { fotoActiva = i; acomodarFotos(); reiniciar(); }));
+
+    // Deslizar con el dedo
+    let inicioX = null;
+    $("d-fotos").addEventListener("touchstart", (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
+    $("d-fotos").addEventListener("touchend", (e) => {
+        if (inicioX === null) return;
+        const dx = e.changedTouches[0].clientX - inicioX;
+        if (Math.abs(dx) > 40) { moverFotos(dx < 0 ? 1 : -1); reiniciar(); }
+        inicioX = null;
+    });
+}
+if (fiesta.fotoFinal) ponerFoto($("d-foto-final"), fiesta.fotoFinal, "Foto");
+else $("d-foto-final").hidden = true;
 
 // ----- Cuenta regresiva -----
 if (fiesta.fechaCuenta) {
@@ -212,5 +255,12 @@ boton.addEventListener("click", () => {
     if (!sinMovimiento) {
         const r = boton.getBoundingClientRect();
         lanzarConfeti(r.left + r.width / 2, r.top + Math.min(r.height * 0.3, window.innerHeight * 0.3));
+    }
+});
+
+// ----- Vista en vivo de colores (la usa colores.html) -----
+window.addEventListener("message", (e) => {
+    if (e.data && e.data.tipo === "color") {
+        document.documentElement.style.setProperty(e.data.nombre, e.data.valor);
     }
 });
