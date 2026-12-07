@@ -488,3 +488,7 @@ footer {
     #intro { transition: none; }
     #botonplim.salto img { animation: none; }
 }
+
+/* Código de vestimenta */
+.vestimenta-texto { font-size: 1.6rem; letter-spacing: .08em; text-transform: uppercase; }
+.vestimenta-dibujo { display: block; width: 150px; height: auto; margin: .5rem auto 0; color: #333; }

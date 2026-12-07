@@ -1,29 +1,4 @@
-// ====== EDITA AQUÍ LOS DATOS DE LA FIESTA ======
-// Lo que dejes vacío ("" o []) no se muestra en la página.
-const fiesta = {
-    titulo: "¡Estás invitado a mi cumpleaños!",
-    nombre: "Lilith Athenea Saldaña Vazquez",
-    edad: "",                         // Ej: "¡Cumplo 7 años!"
-    mensaje: "La felicidad se multiplica cuando la compartimos. Quiero que seas parte de este día tan especial.",
-
-    fecha: "Sábado 27 de febrero de 2027",        // Texto que se ve, Ej: "Sábado 14 de marzo de 2027"
-    fechaCuenta: "2027-02-27T14:00:00",                  // Para la cuenta regresiva: "2027-03-14T16:00:00"
-    hora: "2:00 p.m.",
-    lugar: "Salón de eventos",
-    direccion: "Toca el botón para ver la ubicación en Google Maps",
-    ubicacionUrl: "https://share.google/U6Lsgq3PoPR22QxkC",
-    iglesiaUrl: "https://share.google/L8tuaSyqaujXzcEBt", // Ubicación de la iglesia
-                    // Enlace de Google Maps para el botón "Ver ubicación"
-
-    padres: [],                       // Ej: ["Nombre Apellido", "Nombre Apellido"]
-    vestimenta: "",                   // Ej: "Casual"
-    regalos: "",                      // Ej: "Lluvia de sobres"
-    lugaresReservados: "",            // Ej: "2"
-
-    mensajeFinal: "¡No faltes!",
-    musica: ""                        // Ej: "audio/cancion.mp3" (guarda el archivo en una carpeta audio)
-};
-// ===============================================
+// Lógica de la página. Los datos se editan en datos.js
 
 const colores = ["#ffb8d4", "#d6c4f7", "#c3f0e0", "#fff1b0", "#bfd8ff"];
 const $ = (id) => document.getElementById(id);
@@ -49,6 +24,11 @@ $("d-fecha").textContent = fiesta.fecha;
 $("d-hora").textContent = fiesta.hora;
 $("d-lugar").textContent = fiesta.lugar;
 $("d-direccion").textContent = fiesta.direccion;
+$("d-iglesia").textContent = fiesta.iglesia;
+$("d-hora-misa").textContent = fiesta.horaMisa;
+$("d-direccion-iglesia").textContent = fiesta.direccionIglesia;
+$("d-mama").textContent = fiesta.mama;
+$("d-padrino").textContent = fiesta.padrino;
 
 poner("d-edad", fiesta.edad);
 poner("d-mensaje", fiesta.mensaje);
@@ -68,18 +48,36 @@ if (fiesta.ubicacionUrl) {
 
 if (fiesta.iglesiaUrl) {
     $("d-iglesia-link").href = fiesta.iglesiaUrl;
-    $("iglesia").hidden = false;
+    $("d-iglesia-link").hidden = false;
 }
 
-if (fiesta.padres.length) {
-    const contenedor = $("d-padres");
-    fiesta.padres.forEach((nombre) => {
-        const p = document.createElement("p");
-        p.textContent = nombre;
-        contenedor.appendChild(p);
-    });
-    $("padres").hidden = false;
+// ----- Mapa y formulario -----
+if (fiesta.mapaEmbed) $("d-mapa").src = fiesta.mapaEmbed;
+else $("d-mapa").parentElement.hidden = true;
+$("d-formulario").src = fiesta.formularioUrl;
+
+// ----- Fotos -----
+// Pone una foto dentro de una caja; si no hay foto, deja el texto de ejemplo.
+function ponerFoto(caja, src, texto) {
+    if (src) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = texto;
+        img.loading = "lazy";
+        caja.appendChild(img);
+    } else {
+        const span = document.createElement("span");
+        span.textContent = texto;
+        caja.appendChild(span);
+    }
 }
+fiesta.fotos.forEach((src, i) => {
+    const caja = document.createElement("div");
+    caja.className = "foto";
+    ponerFoto(caja, src, "Foto " + (i + 1));
+    $("d-fotos").appendChild(caja);
+});
+ponerFoto($("d-foto-final"), fiesta.fotoFinal, "Foto");
 
 // ----- Cuenta regresiva -----
 if (fiesta.fechaCuenta) {

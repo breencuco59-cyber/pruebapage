@@ -55,9 +55,11 @@
                     </div>
                 </div>
 
-                <div id="padres" class="padres" hidden>
-                    <h2>Mis papás</h2>
-                    <div id="d-padres"></div>
+                <div id="padres" class="padres">
+                    <p class="pre">Con la bendición de mi mami</p>
+                    <p id="d-mama" class="destacado"></p>
+                    <p class="pre">Y la compañía de mi padrino</p>
+                    <p id="d-padrino" class="destacado"></p>
                 </div>
             </div>
         </section>
@@ -65,10 +67,27 @@
         <!-- ¿DÓNDE? -->
         <section id="seccion3">
             <div class="centro">
-                <h2>¿Dónde?</h2>
+                <h2>Te esperamos en...</h2>
 
+                <!-- MISA -->
                 <article class="tarjeta">
-                    <p class="etiqueta">Lugar</p>
+                    <h3>Misa</h3>
+                    <p class="etiqueta">Iglesia</p>
+                    <p id="d-iglesia" class="destacado"></p>
+
+                    <p class="etiqueta">Hora</p>
+                    <p id="d-hora-misa" class="destacado"></p>
+
+                    <p class="etiqueta">Dirección</p>
+                    <p id="d-direccion-iglesia"></p>
+
+                    <a id="d-iglesia-link" class="boton" href="#" target="_blank" rel="noopener" hidden>Ver ubicación de la iglesia</a>
+                </article>
+
+                <!-- RECEPCIÓN -->
+                <article class="tarjeta">
+                    <h3>Recepción</h3>
+                    <p class="etiqueta">Salón</p>
                     <p id="d-lugar" class="destacado"></p>
 
                     <p class="etiqueta">Hora</p>
@@ -80,8 +99,7 @@
                     <a id="d-mapa-link" class="boton" href="#" target="_blank" rel="noopener" hidden>Ver ubicación del salón</a>
 
                     <div class="mapa">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1184.2936018508146!2d-99.18568434871068!3d19.54599107642455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f7e0db58538f%3A0xe5687e993b9539ba!2sMont!5e0!3m2!1ses!2smx!4v1795228373661!5m2!1ses!2smx"
+                        <iframe id="d-mapa"
                             title="Ubicación de Google Maps"
                             style="border:0;"
                             allowfullscreen=""
@@ -91,15 +109,20 @@
                     </div>
                 </article>
 
-                <article id="iglesia" class="tarjeta" hidden>
-                    <h3>Iglesia</h3>
-                    <p>Toca el botón para ver la dirección de la iglesia.</p>
-                    <a id="d-iglesia-link" class="boton" href="#" target="_blank" rel="noopener">Ver ubicación de la iglesia</a>
-                </article>
-
+                <!-- CÓDIGO DE VESTIMENTA -->
                 <article id="vestimenta" class="tarjeta" hidden>
                     <h3>Código de vestimenta</h3>
-                    <p id="d-vestimenta" class="destacado"></p>
+                    <p id="d-vestimenta" class="destacado vestimenta-texto"></p>
+                    <svg class="vestimenta-dibujo" viewBox="0 0 120 110" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                        <!-- vestido -->
+                        <path d="M30 8 L32 22 M44 8 L42 22"/>
+                        <path d="M32 22 Q37 26 42 22 L44 38 Q46 60 62 100 Q37 106 12 100 Q28 60 30 38 Z"/>
+                        <path d="M31 38 Q37 41 44 38 M37 41 Q36 70 40 102"/>
+                        <!-- traje -->
+                        <path d="M78 14 L86 10 L94 10 L102 14 L106 50 L100 52 L99 102 L91 102 L90 58 L89 102 L81 102 L80 52 L74 50 Z"/>
+                        <path d="M86 10 L90 30 L94 10 M90 30 L90 52 M84 14 L90 34 L96 14"/>
+                        <path d="M88 12 L90 15 L92 12 Z" fill="currentColor"/>
+                    </svg>
                 </article>
 
                 <article id="regalos" class="tarjeta" hidden>
@@ -113,12 +136,7 @@
         <section id="seccion4">
             <div class="centro ancho">
                 <h2>Mis momentos</h2>
-                <div class="fotos">
-                    <!-- Para tu imagen: borra el <span> y pon <img src="imagenes/archivo.png" alt="..."> -->
-                    <div class="foto"><span>img 1</span></div>
-                    <div class="foto"><span>img 2</span></div>
-                    <div class="foto"><span>img 3</span></div>
-                </div>
+                <div id="d-fotos" class="fotos"></div>  <!-- Las fotos se ponen en datos.js -->
             </div>
         </section>
 
@@ -130,10 +148,9 @@
                 <p class="pre">Completa y envía el siguiente formulario.</p>
 
                 <div class="final">
-                    <div class="foto foto-final"><span>imagen</span></div>
+                    <div id="d-foto-final" class="foto foto-final"></div>
 
-                    <iframe
-                        src="https://docs.google.com/forms/d/e/1FAIpQLSfiFVK9_31wyZcwmqAR2OSIs62Tyw8_aGc2qinV3uI_YEZcEg/viewform?embedded=true"
+                    <iframe id="d-formulario"
                         title="Formulario de confirmación"
                         frameborder="0"
                         marginheight="0"
@@ -157,6 +174,7 @@
 
     <button id="musica" type="button" aria-label="Reproducir música" hidden>♪</button>
 
+    <script src="datos.js"></script>
     <script src="codigo.js"></script>
 </body>
 </html>
