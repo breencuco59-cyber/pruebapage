@@ -471,3 +471,65 @@ footer {
     #intro { transition: none; }
     #botonplim.salto img { animation: none; }
 }
+
+/* Fondo de puntos */
+#seccion1, #seccion3, #seccion5 {
+    background-image:
+        radial-gradient(circle, rgba(255, 184, 212, 0.45) 2px, transparent 2.5px),
+        radial-gradient(circle, rgba(214, 196, 247, 0.5) 1.5px, transparent 2px);
+    background-size: 46px 46px;
+    background-position: 0 0, 23px 23px;
+}
+
+#seccion2, #seccion4 {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.6) 2px, transparent 2.5px);
+    background-size: 46px 46px;
+}
+
+/* Margen alrededor de la página */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 8px;
+    border: 2px solid var(--rosa);
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 120;
+}
+
+/* Patrón de Plim Plim en las secciones lilas */
+#seccion2, #seccion4 {
+    position: relative;
+    isolation: isolate;
+}
+
+#seccion2::before, #seccion4::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("imagenes/patron-plim.png") 0 0 / 220px 220px repeat;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+/* Plim Plim con pastel junto al formulario (imagen sin fondo) */
+.foto.foto-final {
+    aspect-ratio: auto;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    cursor: default;
+}
+
+.foto-final img {
+    height: auto;
+    object-fit: contain;
+}
+
+@media (min-width: 801px) {
+    .foto-final {
+        position: sticky;
+        top: 40px;
+    }
+}

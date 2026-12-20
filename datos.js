@@ -25,7 +25,7 @@ const fiesta = {
     lugaresReservados: "",
 
     fotos: ["imagenes/foto1.jpg", "imagenes/foto2.png", "imagenes/foto3.png"],
-    fotoFinal: "",
+    fotoFinal: "imagenes/plim-pastel.png",
 
     formularioUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfiFVK9_31wyZcwmqAR2OSIs62Tyw8_aGc2qinV3uI_YEZcEg/viewform?embedded=true",
 
