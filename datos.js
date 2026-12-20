@@ -1,6 +1,6 @@
 const fiesta = {
     titulo: "¡Estás invitado a mi cumpleaños!",
-    nombre: "Lilith Athenea Saldaña Vazquez",
+    nombre: "Lilith Athenea Saldaña Vázquez",
     edad: "",
     mensaje: "La felicidad se multiplica cuando la compartimos. Quiero que seas parte de este día tan especial.",
 
