@@ -1,17 +1,13 @@
-/* =====================================================
-   COLORES DE LA INVITACIÓN — cambia solo los códigos #
-   Para probarlos en vivo abre colores.html
-   ===================================================== */
 :root {
-    --crema: #fff6fa;     /* Fondo principal */
-    --durazno: #eadcff;   /* Fondo de secciones alternas */
-    --intro: #ffd6e8;     /* Pantalla de entrada (degradado) */
-    --tarjeta: #ffffff;   /* Fondo de las tarjetas */
-    --rosa: #ffb8d4;      /* Botones */
-    --rosa-osc: #b8467f;  /* Detalles y títulos destacados */
-    --tinta: #3d2f5e;     /* Texto */
-    --suave: #7a6a9c;     /* Texto secundario */
-    --menta: #c3f0e0;     /* Acento 1 */
-    --amarillo: #fff1b0;  /* Acento 2 */
-    --azul: #d6c4f7;      /* Acento 3 */
+    --crema: #fff6fa;
+    --durazno: #eadcff;
+    --intro: #ffd6e8;
+    --tarjeta: #ffffff;
+    --rosa: #ffb8d4;
+    --rosa-osc: #b8467f;
+    --tinta: #3d2f5e;
+    --suave: #7a6a9c;
+    --menta: #c3f0e0;
+    --amarillo: #fff1b0;
+    --azul: #d6c4f7;
 }

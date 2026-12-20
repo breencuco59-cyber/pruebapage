@@ -1,9 +1,6 @@
-// Lógica de la página. Los datos se editan en datos.js
-
 const colores = ["#ffb8d4", "#d6c4f7", "#c3f0e0", "#fff1b0", "#bfd8ff"];
 const $ = (id) => document.getElementById(id);
 
-// Pone texto en un elemento; si no hay texto, lo oculta.
 function poner(id, texto, ocultarId) {
     const el = $(id);
     const caja = $(ocultarId || id);
@@ -15,7 +12,6 @@ function poner(id, texto, ocultarId) {
     }
 }
 
-// ----- Contenido -----
 $("titulo").textContent = fiesta.titulo;
 $("d-nombre").textContent = fiesta.nombre;
 $("intro-nombre").textContent = fiesta.nombre;
@@ -51,13 +47,10 @@ if (fiesta.iglesiaUrl) {
     $("d-iglesia-link").hidden = false;
 }
 
-// ----- Mapa y formulario -----
 if (fiesta.mapaEmbed) $("d-mapa").src = fiesta.mapaEmbed;
 else $("d-mapa").parentElement.hidden = true;
 $("d-formulario").src = fiesta.formularioUrl;
 
-// ----- Fotos -----
-// Pone una foto dentro de una caja; si no hay foto, deja el texto de ejemplo.
 function ponerFoto(caja, src, texto) {
     if (src) {
         const img = document.createElement("img");
@@ -78,8 +71,6 @@ fiesta.fotos.forEach((src, i) => {
     $("d-fotos").appendChild(caja);
 });
 
-// ----- Carrusel en espiral -----
-// La foto activa queda al frente; las demás giran hacia atrás, más chicas y difuminadas.
 const cajasFotos = Array.from($("d-fotos").children);
 let fotoActiva = 0;
 
@@ -109,7 +100,6 @@ if (cajasFotos.length) {
 
     cajasFotos.forEach((caja, i) => caja.addEventListener("click", () => { fotoActiva = i; acomodarFotos(); reiniciar(); }));
 
-    // Deslizar con el dedo
     let inicioX = null;
     $("d-fotos").addEventListener("touchstart", (e) => { inicioX = e.touches[0].clientX; }, { passive: true });
     $("d-fotos").addEventListener("touchend", (e) => {
@@ -122,7 +112,6 @@ if (cajasFotos.length) {
 if (fiesta.fotoFinal) ponerFoto($("d-foto-final"), fiesta.fotoFinal, "Foto");
 else $("d-foto-final").hidden = true;
 
-// ----- Cuenta regresiva -----
 if (fiesta.fechaCuenta) {
     const meta = new Date(fiesta.fechaCuenta).getTime();
     if (!isNaN(meta)) {
@@ -145,7 +134,6 @@ if (fiesta.fechaCuenta) {
     }
 }
 
-// ----- Confeti -----
 const lienzo = $("confeti");
 const ctx = lienzo.getContext("2d");
 let piezas = [];
@@ -206,7 +194,6 @@ function dibujar() {
     }
 }
 
-// ----- Música -----
 let audio = null;
 const botonMusica = $("musica");
 
@@ -229,7 +216,6 @@ if (fiesta.musica) {
     });
 }
 
-// ----- Pantalla de entrada -----
 const intro = $("intro");
 const entrar = $("entrar");
 entrar.focus({ preventScroll: true });
@@ -246,7 +232,6 @@ entrar.addEventListener("click", () => {
     }
 });
 
-// ----- Botón del banner -----
 const boton = $("botonplim");
 boton.addEventListener("click", () => {
     boton.classList.remove("salto");
@@ -258,7 +243,6 @@ boton.addEventListener("click", () => {
     }
 });
 
-// ----- Vista en vivo de colores (la usa colores.html) -----
 window.addEventListener("message", (e) => {
     if (e.data && e.data.tipo === "color") {
         document.documentElement.style.setProperty(e.data.nombre, e.data.valor);

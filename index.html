@@ -15,14 +15,12 @@
 <body class="bloqueado">
     <canvas id="confeti" aria-hidden="true"></canvas>
 
-    <!-- PANTALLA DE ENTRADA -->
     <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-nombre">
         <p class="intro-pre">Estás invitado al cumpleaños de</p>
         <p id="intro-nombre"></p>
         <button id="entrar" type="button">Abrir invitación</button>
     </div>
 
-    <!-- BANNER: imagen a todo el ancho, pegada arriba -->
     <header>
         <button id="botonplim" type="button" aria-label="Toca el banner para lanzar confeti">
             <img src="imagenes/aaaaa.png" alt="Banner de la invitación" fetchpriority="high">
@@ -30,7 +28,6 @@
     </header>
 
     <main>
-        <!-- PRESENTACIÓN -->
         <section id="seccion1">
             <div class="centro">
                 <h1 id="titulo"></h1>
@@ -40,7 +37,6 @@
             </div>
         </section>
 
-        <!-- FECHA + CUENTA REGRESIVA + PAPÁS -->
         <section id="seccion2">
             <div class="centro">
                 <p class="pre">Te esperamos el</p>
@@ -65,12 +61,10 @@
             </div>
         </section>
 
-        <!-- ¿DÓNDE? -->
         <section id="seccion3">
             <div class="centro">
                 <h2>Te esperamos en...</h2>
 
-                <!-- MISA -->
                 <article class="tarjeta">
                     <h3>Misa</h3>
                     <p class="etiqueta">Iglesia</p>
@@ -85,7 +79,6 @@
                     <a id="d-iglesia-link" class="boton" href="#" target="_blank" rel="noopener" hidden>Ver ubicación de la iglesia</a>
                 </article>
 
-                <!-- RECEPCIÓN -->
                 <article class="tarjeta">
                     <h3>Recepción</h3>
                     <p class="etiqueta">Salón</p>
@@ -110,16 +103,13 @@
                     </div>
                 </article>
 
-                <!-- CÓDIGO DE VESTIMENTA -->
                 <article id="vestimenta" class="tarjeta" hidden>
                     <h3>Código de vestimenta</h3>
                     <p id="d-vestimenta" class="destacado vestimenta-texto"></p>
                     <svg class="vestimenta-dibujo" viewBox="0 0 120 110" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-                        <!-- vestido -->
                         <path d="M30 8 L32 22 M44 8 L42 22"/>
                         <path d="M32 22 Q37 26 42 22 L44 38 Q46 60 62 100 Q37 106 12 100 Q28 60 30 38 Z"/>
                         <path d="M31 38 Q37 41 44 38 M37 41 Q36 70 40 102"/>
-                        <!-- traje -->
                         <path d="M78 14 L86 10 L94 10 L102 14 L106 50 L100 52 L99 102 L91 102 L90 58 L89 102 L81 102 L80 52 L74 50 Z"/>
                         <path d="M86 10 L90 30 L94 10 M90 30 L90 52 M84 14 L90 34 L96 14"/>
                         <path d="M88 12 L90 15 L92 12 Z" fill="currentColor"/>
@@ -133,15 +123,12 @@
             </div>
         </section>
 
-        <!-- MIS MOMENTOS -->
         <section id="seccion4">
             <div class="centro ancho">
                 <h2>Mis momentos</h2>
-                <div id="d-fotos" class="fotos"></div>  <!-- Las fotos se ponen en datos.js -->
-            </div>
+                <div id="d-fotos" class="fotos"></div>            </div>
         </section>
 
-        <!-- CONFIRMA TU ASISTENCIA -->
         <section id="seccion5">
             <div class="centro ancho">
                 <h2>Confirma tu asistencia</h2>
@@ -162,7 +149,6 @@
             </div>
         </section>
 
-        <!-- DESPEDIDA -->
         <section id="seccion6">
             <div class="centro">
                 <p id="d-final" class="despedida"></p>

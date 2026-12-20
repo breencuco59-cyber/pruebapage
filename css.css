@@ -44,7 +44,6 @@ p {
     z-index: 150;
 }
 
-/* ===== Pantalla de entrada ===== */
 #intro {
     position: fixed;
     inset: 0;
@@ -79,7 +78,6 @@ p {
     text-wrap: balance;
 }
 
-/* ===== Botones ===== */
 .boton,
 #entrar {
     display: inline-block;
@@ -108,7 +106,6 @@ p {
     outline-offset: 3px;
 }
 
-/* ===== Banner: pegado arriba, de orilla a orilla ===== */
 header {
     width: 100%;
     margin: 0;
@@ -149,7 +146,6 @@ header {
     100% { transform: scale(1); }
 }
 
-/* ===== Secciones ===== */
 section {
     width: 100%;
     padding: 56px 20px;
@@ -227,7 +223,6 @@ h3 {
     font-size: 1.1rem;
 }
 
-/* ===== Fecha y cuenta regresiva ===== */
 .fecha {
     margin-top: 6px;
     font-family: var(--titulos);
@@ -276,17 +271,11 @@ h3 {
     margin-top: 48px;
 }
 
-.padres h2 {
-    margin-bottom: 12px;
-    font-size: 1.8rem;
-}
-
 .padres p {
     font-size: 1.25rem;
     font-weight: 700;
 }
 
-/* ===== Tarjetas (dónde, vestimenta, regalos) ===== */
 .tarjeta {
     margin-top: 20px;
     padding: 28px 22px 24px;
@@ -314,6 +303,20 @@ h3 {
     overflow-wrap: anywhere;
 }
 
+.vestimenta-texto {
+    font-size: 1.6rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.vestimenta-dibujo {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: .5rem auto 0;
+    color: var(--tinta);
+}
+
 .mapa {
     margin-top: 24px;
     aspect-ratio: 1 / 1;
@@ -329,7 +332,6 @@ h3 {
     border: 0;
 }
 
-/* ===== Fotos ===== */
 .fotos {
     position: relative;
     height: 420px;
@@ -369,7 +371,6 @@ h3 {
     pointer-events: none;
 }
 
-/* ===== Confirmación ===== */
 .lugares {
     margin-bottom: 12px;
     font-size: 1.15rem;
@@ -401,7 +402,6 @@ h3 {
     box-shadow: var(--sombra);
 }
 
-/* ===== Despedida ===== */
 .despedida {
     font-family: var(--titulos);
     font-weight: 500;
@@ -424,7 +424,6 @@ footer {
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* ===== Botón de música ===== */
 #musica {
     position: fixed;
     right: 16px;
@@ -447,7 +446,6 @@ footer {
     background: var(--azul);
 }
 
-/* ===== Pantallas grandes ===== */
 @media (min-width: 801px) {
     section {
         padding: 88px 24px;
@@ -473,7 +471,3 @@ footer {
     #intro { transition: none; }
     #botonplim.salto img { animation: none; }
 }
-
-/* Código de vestimenta */
-.vestimenta-texto { font-size: 1.6rem; letter-spacing: .08em; text-transform: uppercase; }
-.vestimenta-dibujo { display: block; width: 150px; height: auto; margin: .5rem auto 0; color: var(--tinta); }

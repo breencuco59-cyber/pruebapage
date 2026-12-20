@@ -48,7 +48,6 @@ const colores = [
 const lista = document.getElementById("lista"), frame = document.getElementById("pagina"), salida = document.getElementById("salida");
 const actual = {};
 
-// Lee los colores reales de colores.css
 fetch("colores.css").then(r => r.text()).then(t => {
   colores.forEach(c => { const m = t.match(new RegExp(c[0] + ":\\s*(#[0-9a-fA-F]{6})")); if (m) c[2] = m[1]; });
 }).catch(() => {}).finally(armar);
@@ -68,8 +67,8 @@ function armar() {
 function enviar(nombre) { frame.contentWindow.postMessage({ tipo:"color", nombre, valor: actual[nombre] }, "*"); }
 frame.addEventListener("load", () => Object.keys(actual).forEach(enviar));
 function escribir() {
-  salida.value = "/* =====================================================\n   COLORES DE LA INVITACIÓN — cambia solo los códigos #\n   Para probarlos en vivo abre colores.html\n   ===================================================== */\n:root {\n" +
-    colores.map(([n, t]) => `    ${n}: ${actual[n]};  /* ${t} */`).join("\n") + "\n}\n";
+  salida.value = ":root {\n" +
+    colores.map(([n]) => `    ${n}: ${actual[n]};`).join("\n") + "\n}\n";
 }
 document.getElementById("copiar").onclick = () => { salida.select(); navigator.clipboard ? navigator.clipboard.writeText(salida.value) : document.execCommand("copy"); document.getElementById("copiar").textContent = "Copiado"; };
 document.getElementById("reset").onclick = () => location.reload();
