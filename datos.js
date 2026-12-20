@@ -5,12 +5,12 @@ const fiesta = {
     mensaje: "La felicidad se multiplica cuando la compartimos. Quiero que seas parte de este día tan especial.",
 
     fecha: "Sábado 27 de febrero de 2027",
-    fechaCuenta: "2027-02-27T14:00:00",
+    fechaCuenta: "2027-02-27T13:00:00",
     hora: "2:00 p.m.",
 
-    iglesia: "Nombre de la iglesia",
+    iglesia: "Parroquia de San Martín de Porres",
     horaMisa: "1:00 p.m.",
-    direccionIglesia: "Dirección de la iglesia",
+    direccionIglesia: "C. Saltillo 45, Hab. Valle Ceylan, 54150 Tlalnepantla, Méx.",
 
     lugar: "Salón \"Los Bambús\"",
     direccion: "Dirección del salón",
@@ -24,7 +24,7 @@ const fiesta = {
     regalos: "",
     lugaresReservados: "",
 
-    fotos: ["imagenes/foto1.jpg", "imagenes/foto2.png", "imagenes/foto3.png"],
+    fotos: ["imagenes/foto1.webp", "imagenes/foto2.webp", "imagenes/foto3.webp"],
     fotoFinal: "imagenes/plim-pastel.png",
 
     formularioUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfiFVK9_31wyZcwmqAR2OSIs62Tyw8_aGc2qinV3uI_YEZcEg/viewform?embedded=true",
