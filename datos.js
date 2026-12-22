@@ -32,7 +32,7 @@ const fiesta = {
 
     // SALÓN (mapaEmbed: solo el enlace que va en src="..." del mapa)
     lugar: "Salón \"Banquetes Ceylan\"",
-    hora: "2:30 p.m.",
+    hora: "14:30",
     direccion: "C. Hermosillo, Hab. Valle Ceylan, 54150 Tlalnepantla, Méx.",
     ubicacionUrl: "https://share.google/U6Lsgq3PoPR22QxkC",
     mapaEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3759.887965871234!2d-99.18786152412498!3d19.546422881757458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f7e0c349e797%3A0xaa0b9c50399de333!2sBanquetes%20ceylan!5e0!3m2!1ses!2smx!4v1797958653260!5m2!1ses!2smx",
