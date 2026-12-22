@@ -25,7 +25,7 @@ const fiesta = {
     fechaCuenta: "2027-02-27T13:00:00",
 
     // MISA
-    iglesia: "Parroquia de nuestra señora de Guadalupe Tlanepantla",
+    iglesia: "Parroquia de nuestra señora de Guadalupe",
     horaMisa: "13:00 p.m.",
     direccionIglesia: "Calle Villa Hermosa 58, Hab. Valle Ceylan, 54150 Tlalnepantla, Méx.",
     iglesiaUrl: "https://share.google/L8tuaSyqaujXzcEBt",
