@@ -11,10 +11,10 @@ const fiesta = {
 
     // MÚSICA
     musica: "musica/cancion.mp3",
-    volumen: 40,   // de 0 (sin sonido) a 100 (lo más fuerte)
+    volumen: 30,   // de 0 (sin sonido) a 100 (lo más fuerte)
 
     // TEXTOS
-    titulo: "¡Estás invitado a mi primer cumpleaños!",
+    titulo: "Estás invitado al cumpleaños y bautizo de",
     nombre: "Lilith Athenea ",
     edad: "",
     mensaje: "La felicidad se multiplica cuando la compartimos. Quiero que seas parte de este día tan especial.",
@@ -25,14 +25,14 @@ const fiesta = {
     fechaCuenta: "2027-02-27T13:00:00",
 
     // MISA
-    iglesia: "Parroquia de San Martín de Porres",
-    horaMisa: "1:00 p.m.",
-    direccionIglesia: "C. Saltillo 45, Hab. Valle Ceylan, 54150 Tlalnepantla, Méx.",
+    iglesia: "Parroquia de nuestra señora de Guadalupe Tlanepantla",
+    horaMisa: "13:00 p.m.",
+    direccionIglesia: "Calle Villa Hermosa 58, Hab. Valle Ceylan, 54150 Tlalnepantla, Méx.",
     iglesiaUrl: "https://share.google/L8tuaSyqaujXzcEBt",
 
     // SALÓN (mapaEmbed: solo el enlace que va en src="..." del mapa)
     lugar: "Salón \"Banquetes Ceylan\"",
-    hora: "2:00 p.m.",
+    hora: "2:30 p.m.",
     direccion: "C. Hermosillo, Hab. Valle Ceylan, 54150 Tlalnepantla, Méx.",
     ubicacionUrl: "https://share.google/U6Lsgq3PoPR22QxkC",
     mapaEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3759.887965871234!2d-99.18786152412498!3d19.546422881757458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f7e0c349e797%3A0xaa0b9c50399de333!2sBanquetes%20ceylan!5e0!3m2!1ses!2smx!4v1797958653260!5m2!1ses!2smx",
@@ -62,6 +62,9 @@ const fiesta = {
         "imagenes/foto1.webp",
         "imagenes/circo.png",
         "imagenes/foto3.webp",
+		"imagenes/carrusel1.jpg",
+		"imagenes/carrusel2.jpg",
+		
     ],
-    fotoFinal: "imagenes/plim-pastel.png",
+    fotoFinal: "imagenes/lugar1.jpg",
 };
