@@ -32,8 +32,9 @@ poner("d-vestimenta", fiesta.vestimenta, "vestimenta");
 poner("d-regalos", fiesta.regalos, "regalos");
 poner("d-final", fiesta.mensajeFinal);
 
-if (fiesta.lugaresReservados) {
-    $("d-lugares").textContent = "Hemos reservado " + fiesta.lugaresReservados + " lugares para ti";
+if (fiesta.boletos) {
+    const uno = String(fiesta.boletos) === "1";
+    $("d-lugares").textContent = "Hemos reservado " + fiesta.boletos + (uno ? " lugar" : " lugares") + " para ti";
     $("d-lugares").hidden = false;
 }
 
@@ -49,7 +50,8 @@ if (fiesta.iglesiaUrl) {
 
 if (fiesta.mapaEmbed) $("d-mapa").src = fiesta.mapaEmbed;
 else $("d-mapa").parentElement.hidden = true;
-$("d-formulario").src = fiesta.formularioUrl;
+$("d-formulario").src = fiesta.formulario;
+if (fiesta.altoFormulario) $("d-formulario").style.height = fiesta.altoFormulario + "px";
 
 function ponerFoto(caja, src, texto) {
     if (src) {
@@ -205,6 +207,17 @@ function marcarMusica(sonando) {
 if (fiesta.musica) {
     audio = new Audio(fiesta.musica);
     audio.loop = true;
+    const volumen = Math.min(100, Math.max(0, Number(fiesta.volumen ?? 100))) / 100;
+    audio.volume = volumen;
+    // En iPhone no se puede cambiar audio.volume; ahí se baja con Web Audio.
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (Math.abs(audio.volume - volumen) > 0.01 && Contexto) {
+        const contexto = new Contexto();
+        const ganancia = contexto.createGain();
+        ganancia.gain.value = volumen;
+        contexto.createMediaElementSource(audio).connect(ganancia).connect(contexto.destination);
+        audio.addEventListener("play", () => contexto.resume());
+    }
     botonMusica.hidden = false;
     botonMusica.addEventListener("click", () => {
         if (audio.paused) {
