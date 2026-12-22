@@ -45,16 +45,17 @@ const fiesta = {
     vestimenta: "Formal",
     regalos: "",
 
-    // FORMULARIO DE ASISTENCIA (este es el que sale en la página)
+    // BOLETOS Y FORMULARIOS DE ASISTENCIA
+    // El número va al final del enlace que mandas:  .../pruebapage/?boletos=3
+    // Si el enlace no trae número, se usa el de "boletos".
     boletos: "1",
-    formulario: "https://docs.google.com/forms/d/e/1FAIpQLScqRjac7H1PqgZZ5dIJBqR52_4IalPqpCtihYS_Bnqs3M6w5g/viewform?embedded=true",
+    formularios: {
+        1: "https://docs.google.com/forms/d/e/1FAIpQLScqRjac7H1PqgZZ5dIJBqR52_4IalPqpCtihYS_Bnqs3M6w5g/viewform?embedded=true",
+        2: "https://docs.google.com/forms/d/e/1FAIpQLSe8vBMhtMZpXS28avU_M4cGYaa_ix_4_6tv2sZlwBCTchC7Ww/viewform?embedded=true",
+        3: "https://docs.google.com/forms/d/e/1FAIpQLSfo-NuXoPwpzIkukcNFk__C6CrNhiyTSHt30_1gQOf78oeR1g/viewform?embedded=true",
+        4: "https://docs.google.com/forms/d/e/1FAIpQLSeybBd24PN_eCYP4WTkFUFCa2OWtcL8fUrKTIr1PlmF47p8pQ/viewform?embedded=true",
+    },
     altoFormulario: 1150,   // súbelo si el formulario sale cortado
-
-    // Formularios guardados: NO salen en la página.
-    // Para usar uno, copia su enlace en "formulario" y cambia "boletos".
-    // 3 boletos: "https://docs.google.com/forms/d/e/1FAIpQLSfo-NuXoPwpzIkukcNFk__C6CrNhiyTSHt30_1gQOf78oeR1g/viewform?embedded=true"
-    // 2 boletos: "https://docs.google.com/forms/d/e/1FAIpQLSe8vBMhtMZpXS28avU_M4cGYaa_ix_4_6tv2sZlwBCTchC7Ww/viewform?embedded=true"
-    // 4 boletos: "https://docs.google.com/forms/d/e/1FAIpQLSeybBd24PN_eCYP4WTkFUFCa2OWtcL8fUrKTIr1PlmF47p8pQ/viewform?embedded=true"
 
     // FOTOS (van en la carpeta imagenes)
     fotos: [

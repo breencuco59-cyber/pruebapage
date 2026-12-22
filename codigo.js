@@ -32,9 +32,13 @@ poner("d-vestimenta", fiesta.vestimenta, "vestimenta");
 poner("d-regalos", fiesta.regalos, "regalos");
 poner("d-final", fiesta.mensajeFinal);
 
-if (fiesta.boletos) {
-    const uno = String(fiesta.boletos) === "1";
-    $("d-lugares").textContent = "Hemos reservado " + fiesta.boletos + (uno ? " lugar" : " lugares") + " para ti";
+// Boletos del enlace (?boletos=3); si no trae o no existe ese formulario, el de datos.js
+const boletosEnlace = new URLSearchParams(location.search).get("boletos");
+const boletos = Object.hasOwn(fiesta.formularios, boletosEnlace) ? boletosEnlace : String(fiesta.boletos);
+
+if (boletos) {
+    const uno = boletos === "1";
+    $("d-lugares").textContent = "Hemos reservado " + boletos + (uno ? " lugar" : " lugares") + " para ti";
     $("d-lugares").hidden = false;
 }
 
@@ -50,7 +54,7 @@ if (fiesta.iglesiaUrl) {
 
 if (fiesta.mapaEmbed) $("d-mapa").src = fiesta.mapaEmbed;
 else $("d-mapa").parentElement.hidden = true;
-$("d-formulario").src = fiesta.formulario;
+$("d-formulario").src = fiesta.formularios[boletos] || fiesta.formularios[1];
 if (fiesta.altoFormulario) $("d-formulario").style.height = fiesta.altoFormulario + "px";
 
 function ponerFoto(caja, src, texto) {
