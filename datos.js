@@ -66,5 +66,11 @@ const fiesta = {
 		"imagenes/carrusel2.jpg",
 		
     ],
-    fotoFinal: "imagenes/lugar1.jpg",
+    // CARTA junto al formulario, según los boletos del enlace
+    cartas: {
+        1: "imagenes/lugar1.jpg",
+        2: "imagenes/lugar2.jpg",
+        3: "imagenes/lugar3.jpg",
+        4: "imagenes/lugar4.jpg",
+    },
 };

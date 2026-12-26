@@ -115,7 +115,8 @@ if (cajasFotos.length) {
         inicioX = null;
     });
 }
-if (fiesta.fotoFinal) ponerFoto($("d-foto-final"), fiesta.fotoFinal, "Foto");
+const carta = fiesta.cartas[boletos];
+if (carta) ponerFoto($("d-foto-final"), carta, $("d-lugares").textContent);
 else $("d-foto-final").hidden = true;
 
 if (fiesta.fechaCuenta) {
