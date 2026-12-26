@@ -22,11 +22,11 @@ const fiesta = {
 
     // FECHA (fechaCuenta es para la cuenta regresiva: año-mes-díaThora)
     fecha: "Sábado 27 de febrero de 2027",
-    fechaCuenta: "2027-02-27T13:50:00",
+    fechaCuenta: "2027-02-27T12:50:00",
 
     // MISA
     iglesia: "Parroquia de nuestra señora de Guadalupe",
-    horaMisa: "13:50",
+    horaMisa: "12:50",
     direccionIglesia: "Calle Villa Hermosa 58, Hab. Valle Ceylan, 54150 Tlalnepantla, Méx.",
     iglesiaUrl: "https://share.google/L8tuaSyqaujXzcEBt",
 
